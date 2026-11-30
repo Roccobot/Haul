@@ -126,8 +126,9 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
 
 ## Not yet specified
 
-- Nessun tema aperto e nessun ticket aperto: la strada è chiara, resta da scrivere `spec.md` (con
-  gli ADR in `docs/adr/` per le decisioni difficili da rovesciare).
+- Nessun tema aperto e nessun ticket aperto. La specifica è scritta in [spec.md](spec.md) (2026-11-30),
+  con gli ADR 0002-0004 in `docs/adr/`, e aspetta l'approvazione di Rocco; approvata, la
+  costruzione parte dalla prova tecnica.
 
 ## Out of scope
 

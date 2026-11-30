@@ -1,7 +1,7 @@
 # Gli errori e il registro
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by:
 
 ## Question

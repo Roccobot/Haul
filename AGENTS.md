@@ -286,9 +286,10 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
   automatico dell'eseguibile. Il repo è nato il 2026-11-21 ed è ancora da costruire; le scelte si
   prendono nella mappa di `/wayfinder` (`Rules.md` § '🧭 Che cos'è').
 - **Ramo principale `main`**; le regole trasversali vivono nell'hub `Roccobot/roccobot.github.io`.
-- **Nucleo e interfaccia separati**: la proposta di partenza è il nucleo in Rust e l'interfaccia in
-  Swift (`rules/Roccobot.md` § '🏛️ Nucleo funzionale e interfaccia separati, sempre'); la mappa la
-  conferma o la cambia.
+- **Tutto in Swift, nucleo e interfaccia separati**: nucleo in Swift, interfaccia in SwiftUI e
+  AppKit, solo macOS (scelta `Linguaggio-01` di Rocco, 2026-11-30: si prova solo sul Mac; fino ad
+  allora la proposta era il nucleo in Rust); la separazione resta inderogabile (`rules/Roccobot.md`
+  § '🏛️ Nucleo funzionale e interfaccia separati, sempre', `Rules.md` § '🗺️ Le scelte della mappa').
 - **La mappa vive in `.scratch/haul/map.md`**: la costruzione parte quando ha fissato la specifica
   della 1.0, compresa la fonte dell'eseguibile di gallery-dl (`Rules.md` § '🗺️ Le scelte della
   mappa').

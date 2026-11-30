@@ -38,3 +38,8 @@ Ricerca completa in [ponte-rust-swift.md](../research/ponte-rust-swift.md) (2026
   quindi build, firma e notarizzazione vanno provate presto.
 - **Rust o Swift**: un confronto neutro chiude il rapporto, come dato per il ticket
   [I confini fra nucleo e interfaccia](12-confini-del-nucleo.md).
+
+## Comments
+
+- 2026-11-30: superata da `Linguaggio-01` di Rocco (tutto in Swift, solo macOS). La ricerca resta come
+  storia della scelta.

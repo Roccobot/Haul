@@ -17,4 +17,10 @@ conferma la fonte di gallery-dl proposta dalla ricerca (`Fonte-03`: Python inclu
 PyPI) e si decide se un primo prototipo tecnico (build UniFFI, Python incluso, firma e
 notarizzazione vere) precede la specifica, visto che tre ricerche lo chiedono.
 
+⚠️ **Aggiornata il 2026-11-30**: il linguaggio è deciso, tutto in Swift (`Linguaggio-01`, Rocco,
+in `Rules.md` § '🗺️ Le scelte della mappa'), quindi la prima domanda e la build UniFFI cadono.
+Restano: le responsabilità del nucleo, dove vive il codice nel repo (per esempio un pacchetto Swift
+a sé), come si prova il nucleo senza interfaccia, la conferma di `Fonte-03` e se un primo
+prototipo tecnico (Python incluso, firma e notarizzazione vere) precede la specifica.
+
 ## Answer

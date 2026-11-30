@@ -34,9 +34,11 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
     avvio, partire da zero o importare il proprio `config.json` (`Utente-03`);
   - l'icona: la sessione propone dei bozzetti, da cui parte Rocco (`Icona-02`);
   - minimo macOS 27.2, dalla richiesta di Rocco.
-- **La proposta di partenza sull'architettura** (`AGENTS.md`, § '🧭 Il nucleo di `Haul`'): nucleo in
-  Rust, interfaccia in SwiftUI e AppKit, gli unici che danno il Liquid Glass vero. La mappa la
-  conferma o la cambia nel ticket [I confini fra nucleo e interfaccia](issues/12-confini-del-nucleo.md).
+- **Tutto in Swift, solo macOS** (`Linguaggio-01`, Rocco, 2026-11-30): nucleo in Swift,
+  interfaccia in SwiftUI e AppKit, perché Rocco prova solo sul Mac. Sostituisce la proposta di
+  partenza (nucleo in Rust), quindi la ricerca sul ponte Rust-Swift è superata. Che cosa vive nel
+  nucleo e che cosa nell'interfaccia lo decide il ticket
+  [I confini fra nucleo e interfaccia](issues/12-confini-del-nucleo.md).
 - **Dominio**: il vocabolario è in `GLOSSARY.md`.
 - **Skill da consultare**: `grilling` e `domain-modeling` per i ticket di conversazione,
   `prototype` per quelli di forma, `research` per quelli di ricerca. Le conversazioni sono in
@@ -59,8 +61,8 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
   Python puro, senza eseguibili dalla rete; lo sviluppo di gallery-dl è passato su Codeberg, e
   per macOS non esiste un eseguibile stabile ufficiale. La conferma è di Rocco.
 - [Come parlano il nucleo in Rust e l'interfaccia in Swift](issues/02-ponte-rust-swift.md):
-  UniFFI, con un XCFramework fatto da uno script del repo; basta `arm64`; da provare presto con
-  firma e notarizzazione vere.
+  UniFFI, con un XCFramework fatto da uno script del repo; basta `arm64`. ⚠️ Superata il
+  2026-11-30 da `Linguaggio-01` (tutto in Swift): non c'è più un ponte da costruire.
 - [Le opzioni di gallery-dl e il modo di guidarlo](issues/03-opzioni-di-gallery-dl.md): 654
   chiavi in `configuration.rst` 1.32.21, dodici gruppi da curare a mano, il resto generato in un
   catalogo con una prova a ogni versione; gallery-dl si guida con un `config.json` di Haul isolato

@@ -48,3 +48,8 @@
   colore d'accento di sistema** (`Tema-01`, `Accento-01`).
 - **Distribuzione diretta fuori dal Mac App Store**, gratuita e open source con licenza GPL-3.0
   (`Canale-01`, `Prezzo-01`, `Licenza-01`).
+- **Tutto in Swift, solo macOS** (`Linguaggio-01`, Rocco, 2026-11-30): il nucleo in Swift,
+  l'interfaccia in SwiftUI e AppKit, nessuna versione per altri sistemi, perché Rocco prova le app
+  solo sul Mac. Fino a quel giorno la proposta di partenza era un nucleo in Rust con un ponte
+  verso Swift (la ricerca del ticket 02 resta nella mappa, superata). Nucleo e interfaccia restano
+  separati: che cosa vive in ciascuno lo decide il ticket 'I confini fra nucleo e interfaccia'.

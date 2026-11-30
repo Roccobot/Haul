@@ -46,3 +46,9 @@ Prototipo: `.scratch/haul/prototypes/configurazione-guidata-prototype.html` sul 
   attuali già compilati e non cancella archivio né accessi.
 - **Resta alla costruzione**: i testi definitivi con `/microcopy-it` e `/microcopy-en`, e la resa
   vera in SwiftUI col Liquid Glass di macOS 27.2.
+
+## Comments
+
+- 2026-11-30: con `Fonte-05` (il Python del Mac) gallery-dl non si prepara più da solo: se non c'è
+  un Python adatto, il passo `Benvenuto` spiega come installarlo con Homebrew, e senza non si va
+  avanti ([I confini fra nucleo e interfaccia](12-confini-del-nucleo.md)).

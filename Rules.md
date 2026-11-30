@@ -26,8 +26,10 @@
   - lo sviluppo di gallery-dl è passato da GitHub a Codeberg ad aprile 2026, dopo una segnalazione
     DMCA; le versioni stabili (ultima 1.32.21, del 2026-11-21) hanno eseguibili solo per Windows e
     Linux, e un `gallery-dl_macos` si trova solo nelle build giornaliere di `gdl-org/builds`, senza
-    una firma vera; la ricerca della mappa propone un Python incluso nell'app e gallery-dl da PyPI
-    (ticket 01 in `.scratch/haul/issues/`, corretto il 2026-11-21 dopo la ricerca);
+    una firma vera; per questo Haul installa gallery-dl da PyPI col Python del Mac, il più recente
+    dalla 3.8 in su, con la guida a Homebrew se manca (`Fonte-05` e `Python-01` di Rocco,
+    2026-11-30, ticket 12 in `.scratch/haul/issues/`; la ricerca del ticket 01 proponeva un Python
+    incluso nell'app);
   - `configuration.rst` è lungo circa 245 KB, con centinaia di opzioni: la finestra delle
     impostazioni conviene generarla da lì, curando a mano solo le voci principali.
 

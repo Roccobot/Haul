@@ -59,7 +59,8 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
 - [Da dove prende Haul l'eseguibile di gallery-dl](issues/01-fonte-di-gallery-dl.md): proposta
   `Fonte-03`, un Python incluso e firmato con l'app e gallery-dl scaricato da PyPI come codice
   Python puro, senza eseguibili dalla rete; lo sviluppo di gallery-dl è passato su Codeberg, e
-  per macOS non esiste un eseguibile stabile ufficiale. La conferma è di Rocco.
+  per macOS non esiste un eseguibile stabile ufficiale. ⚠️ Superata il 2026-11-30 da `Fonte-05`
+  (il Python del Mac), in [I confini fra nucleo e interfaccia](issues/12-confini-del-nucleo.md).
 - [Come parlano il nucleo in Rust e l'interfaccia in Swift](issues/02-ponte-rust-swift.md):
   UniFFI, con un XCFramework fatto da uno script del repo; basta `arm64`. ⚠️ Superata il
   2026-11-30 da `Linguaggio-01` (tutto in Swift): non c'è più un ponte da costruire.
@@ -96,6 +97,10 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
 - [La finestra delle impostazioni](issues/11-finestra-delle-impostazioni.md): barra laterale con
   ricerca, come Impostazioni di Sistema; sei sezioni (Generali, Download, Account, gallery-dl,
   Archivio, Avanzate), nessuna per la rinomina; descrizioni delle Avanzate in inglese.
+- [I confini fra nucleo e interfaccia](issues/12-confini-del-nucleo.md): tutte le regole nel
+  pacchetto Swift `HaulCore`, provato con un gallery-dl finto; gallery-dl col Python del Mac (il più
+  recente dalla 3.8), con la guida a Homebrew se manca; prova tecnica come prima tappa della
+  costruzione.
 
 ## Not yet specified
 

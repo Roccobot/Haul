@@ -105,6 +105,10 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
   le due schede in un selettore al centro della barra; una striscia di miniature solo nella raccolta
   che scarica; ferma in grigio con `Riprendi`, errore in rosso con la causa e il comando che la
   risolve, coda vuota col campo e una frase d'invito.
+- [Haul nel Dock e nella barra dei menu](issues/14-dock-e-barra-dei-menu.md): numero delle raccolte
+  in corso e in coda sull'icona; niente icona nella barra dei menu; chiudere la finestra non ferma,
+  uscire chiede conferma e le raccolte riprendono al prossimo avvio; mai avvio all'accesso; un
+  errore a finestra chiusa dà una notifica e un rimbalzo nel Dock.
 
 ## Not yet specified
 
@@ -112,8 +116,6 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
   fonte ufficiale per macOS; resta da decidere come Haul guida l'utente a procurarlo.
 - **I permessi delle cartelle**: a chi chiede macOS il consenso quando a scrivere è gallery-dl, e
   come lo spiega Haul; da osservare nel primo prototipo.
-- **Errori e registro**: come si mostrano a chi non conosce gallery-dl un sito che cambia e un
-  limite di richieste (l'accesso scaduto è deciso).
 - **Prove automatiche e collaudo**: quali prove per nucleo e interfaccia, dove girano (il repo è
   pubblico, quindi Actions su macOS non si paga), e il documento di feedback del collaudo.
 - **Accessibilità**: VoiceOver, tastiera, contrasto, testo più grande.

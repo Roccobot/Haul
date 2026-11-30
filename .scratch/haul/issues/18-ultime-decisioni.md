@@ -1,7 +1,7 @@
 # Le ultime decisioni: permessi, accessibilità, README
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by:
 
 ## Question

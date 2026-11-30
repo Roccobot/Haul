@@ -101,11 +101,13 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
   pacchetto Swift `HaulCore`, provato con un gallery-dl finto; gallery-dl col Python del Mac (il più
   recente dalla 3.8), con la guida a Homebrew se manca; prova tecnica come prima tappa della
   costruzione.
+- [La finestra principale](issues/13-finestra-principale.md): lista compatta col campo in alto;
+  le due schede in un selettore al centro della barra; una striscia di miniature solo nella raccolta
+  che scarica; ferma in grigio con `Riprendi`, errore in rosso con la causa e il comando che la
+  risolve, coda vuota col campo e una frase d'invito.
 
 ## Not yet specified
 
-- **Icona nel Dock e barra dei menu**: quanto Haul resta visibile mentre lavora (la notifica di
-  fine raccolta è decisa).
 - **Video e formati speciali**: `yt-dlp` arriva da PyPI con gallery-dl, mentre `ffmpeg` non ha una
   fonte ufficiale per macOS; resta da decidere come Haul guida l'utente a procurarlo.
 - **I permessi delle cartelle**: a chi chiede macOS il consenso quando a scrivere è gallery-dl, e

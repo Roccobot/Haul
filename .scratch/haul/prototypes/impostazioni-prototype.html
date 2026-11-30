@@ -1,0 +1,304 @@
+<title>Haul, finestra delle impostazioni</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  PROTOTIPO USA E GETTA del ticket 'La finestra delle impostazioni' della mappa di Haul.
+  Tre forme della stessa finestra, scelte con la barra in basso o con le frecce, e ricordate
+  nell'indirizzo (#variante-a, #variante-b, #variante-c). Le voci seguono le decisioni della
+  mappa; valori, siti e conteggi sono esempi.
+-->
+<style>
+/* Layout: una scrivania di macOS con la finestra delle impostazioni al centro; cambia la struttura per variante. */
+:root {
+  --desk-a: #c9d6e8; --desk-b: #e9dcc9;
+  --win: rgba(250, 250, 252, 0.9); --side: rgba(236, 238, 243, 0.75);
+  --fg: #1d1d1f; --fg-2: #5f6168; --fg-3: #8e9097;
+  --line: rgba(60, 60, 67, 0.16); --group: rgba(255, 255, 255, 0.85);
+  --accent: #0a74ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 116, 255, 0.12);
+  --ok: #24a148; --warn: #c27c0e; --field: rgba(255, 255, 255, 0.95);
+  --bar: #1d1d1f; --bar-fg: #f5f5f7;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --desk-a: #1c2433; --desk-b: #2b2320;
+  --win: rgba(40, 40, 44, 0.9); --side: rgba(52, 52, 58, 0.75);
+  --fg: #f5f5f7; --fg-2: #b4b5bb; --fg-3: #85878e;
+  --line: rgba(235, 235, 245, 0.14); --group: rgba(58, 58, 64, 0.7);
+  --accent: #3a8dff; --accent-fg: #ffffff; --accent-soft: rgba(58, 141, 255, 0.2);
+  --ok: #3ccf6a; --warn: #f0a93b; --field: rgba(30, 30, 34, 0.95);
+  --bar: #f5f5f7; --bar-fg: #1d1d1f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --desk-a: #1c2433; --desk-b: #2b2320;
+  --win: rgba(40, 40, 44, 0.9); --side: rgba(52, 52, 58, 0.75);
+  --fg: #f5f5f7; --fg-2: #b4b5bb; --fg-3: #85878e;
+  --line: rgba(235, 235, 245, 0.14); --group: rgba(58, 58, 64, 0.7);
+  --accent: #3a8dff; --accent-fg: #ffffff; --accent-soft: rgba(58, 141, 255, 0.2);
+  --ok: #3ccf6a; --warn: #f0a93b; --field: rgba(30, 30, 34, 0.95);
+  --bar: #f5f5f7; --bar-fg: #1d1d1f; color-scheme: dark }
+
+html, body { min-height: 100%; }
+body { background: radial-gradient(120% 90% at 20% 10%, var(--desk-a), var(--desk-b)); color: var(--fg);
+  font-family: var(--font); font-size: 13.5px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 110px; }
+.note { max-width: 820px; margin: 0 auto 16px; color: var(--fg-2); font-size: 12.5px; text-wrap: balance; }
+.note b { color: var(--fg); }
+.win { margin: 0 auto; background: var(--win); border-radius: 18px; border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.08);
+  backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  overflow: hidden; max-width: 100%; }
+.titlebar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; }
+.lights { display: flex; gap: 8px; } .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+.titlebar .t { flex: 1; text-align: center; font-weight: 600; font-size: 13px; color: var(--fg-2); margin-right: 52px; }
+h2 { font-size: 17px; margin: 0; } h3 { font-size: 11.5px; margin: 0; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-3); font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--fg-2); } .small { font-size: 11.5px; color: var(--fg-3); }
+.mono { font-family: var(--mono); font-size: 12px; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* ── Grouped rows, as in macOS 27 settings ── */
+.group { background: var(--group); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.rowi { display: flex; align-items: center; gap: 12px; padding: 9px 14px; min-height: 40px; }
+.rowi + .rowi { border-top: 1px solid var(--line); }
+.rowi .lbl { flex: 1; min-width: 0; } .rowi .lbl .small { display: block; }
+.ctl { flex: none; display: flex; align-items: center; gap: 8px; }
+button { font: inherit; cursor: pointer; color: inherit; }
+.btn { border: 1px solid var(--line); background: var(--field); border-radius: 999px; padding: 4px 13px; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.btn:hover, .btn:focus-visible { filter: brightness(1.06); outline: none; }
+.toggle { width: 36px; height: 21px; border-radius: 999px; background: var(--line); border: 0; position: relative; padding: 0; }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+.toggle.on { background: var(--ok); } .toggle.on::after { left: 17px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
+.stepper button { border: 0; background: none; width: 24px; height: 24px; }
+.stepper span { min-width: 2.4em; text-align: center; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 140px; accent-color: var(--accent); }
+.val { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+select, input[type=text], input[type=search] { font: inherit; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 7px; padding: 3px 8px; }
+input[type=search] { width: 100%; padding: 6px 10px; border-radius: 9px; }
+.pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill.ok { background: rgba(36,161,72,.14); color: var(--ok); } .pill.warn { background: rgba(194,124,14,.14); color: var(--warn); }
+.example { font-size: 11px; color: var(--fg-3); font-style: italic; }
+.adv .rowi { align-items: flex-start; }
+.adv .key { font-family: var(--mono); font-size: 12px; }
+.adv .desc { font-size: 11.5px; color: var(--fg-2); }
+
+/* ── Variant A: toolbar with icons ── */
+.va { width: 720px; }
+.va .tb { display: flex; justify-content: center; gap: 2px; padding: 2px 10px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.va .tb button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; color: var(--fg-2); min-width: 70px; }
+.va .tb button .ic { font-size: 20px; line-height: 1; }
+.va .tb button.on { background: var(--accent-soft); color: var(--fg); }
+.va .pane { padding: 18px 24px 22px; max-height: 560px; overflow: auto; }
+
+/* ── Variant B: sidebar with search, like System Settings ── */
+.vb { width: 820px; }
+.vb .body { display: grid; grid-template-columns: 210px 1fr; height: 600px; }
+.vb nav { background: var(--side); border-right: 1px solid var(--line); padding: 4px 10px 14px; display: flex; flex-direction: column; gap: 2px; overflow: auto; }
+.vb nav input { margin-bottom: 8px; }
+.vb nav button { border: 0; background: none; text-align: left; padding: 6px 8px; border-radius: 7px; display: flex; gap: 9px; align-items: center; }
+.vb nav button.on { background: var(--accent); color: var(--accent-fg); }
+.vb nav .ic { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 13px; background: var(--group); }
+.vb .pane { padding: 6px 26px 22px; overflow: auto; }
+.vb .hits { font-size: 12px; color: var(--fg-2); padding: 2px 8px; }
+
+/* ── Variant C: one scrolling page with an index ── */
+.vc { width: 760px; }
+.vc .head { padding: 2px 22px 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.vc .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.vc .chips button { border: 1px solid var(--line); background: var(--field); border-radius: 999px; padding: 2px 11px; font-size: 12px; }
+.vc .scroll { padding: 16px 22px 24px; max-height: 560px; overflow: auto; display: flex; flex-direction: column; gap: 22px; }
+.vc section { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .vb .body { grid-template-columns: 1fr; height: auto; }
+  .vb nav { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); }
+  .vb nav input { width: 100%; }
+  .rowi { flex-wrap: wrap; }
+}
+
+.switcher { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: var(--bar); color: var(--bar-fg);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 13px; max-width: calc(100% - 32px); }
+.switcher button { border: 0; background: none; color: inherit; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; }
+.switcher button:hover, .switcher button:focus-visible { background: rgba(127,127,127,.25); outline: none; }
+.switcher .lbl { padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<p class="note"><b>Prototipo usa e getta.</b> Tre forme della finestra delle impostazioni di Haul, con le voci che seguono le decisioni già prese: cartelle e rinomina sono decise da Haul, quindi si sceglie solo la cartella principale. Cambia variante con la barra in basso o con le frecce. Siti, valori e conteggi sono esempi.</p>
+<div id="stage"></div>
+<div class="switcher" role="group" aria-label="Variante del prototipo">
+  <button id="prev" aria-label="Variante precedente" title="Variante precedente">&#8592;</button>
+  <span class="lbl" id="vlabel"></span>
+  <button id="next" aria-label="Variante successiva" title="Variante successiva">&#8594;</button>
+</div>
+
+<script>
+// Throwaway prototype, Rocco Casadei, a.k.a. Roccobot. DOM built with nodes only, never innerHTML.
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'on') for (const [ev, fn] of Object.entries(v)) el.addEventListener(ev, fn);
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+
+// ── State shared by all variants ──
+const S = { pane: 'generali', q: '', parallel: 2, keep: 7, clip: true, notify: true, sound: false,
+  root: '~/Downloads/Haul', video: true, meta: false, mtime: true, auto: true, sleep: 0, retries: 4, timeout: 30, advSite: 'tutti',
+  adv: {} };
+const rerender = () => render();
+const tog = (k) => h('button', { class: 'toggle' + (S[k] ? ' on' : ''), 'aria-label': k, on: { click: () => { S[k] = !S[k]; rerender(); } } });
+const step = (k, min, max) => h('span', { class: 'stepper' },
+  h('button', { 'aria-label': 'Meno', on: { click: () => { S[k] = Math.max(min, S[k] - 1); rerender(); } } }, '−'),
+  h('span', {}, S[k]),
+  h('button', { 'aria-label': 'Più', on: { click: () => { S[k] = Math.min(max, S[k] + 1); rerender(); } } }, '+'));
+const range = (k, min, max, fmt) => [h('input', { type: 'range', min, max, value: S[k], 'aria-label': k, on: { input: e => { S[k] = +e.target.value; e.target.nextSibling.textContent = fmt(S[k]); } } }), h('span', { class: 'val' }, fmt(S[k]))];
+const row = (label, sub, ...ctl) => h('div', { class: 'rowi' }, h('div', { class: 'lbl' }, label, sub ? h('span', { class: 'small' }, sub) : null), h('div', { class: 'ctl' }, ...ctl));
+const group = (title, ...rows) => [title ? h('h3', {}, title) : null, h('div', { class: 'group' }, ...rows)];
+
+// ── Panes (content is the same in every variant) ──
+const PANES = [
+  { id: 'generali', name: 'Generali', ic: '⚙️', build: () => [
+    ...group('Coda',
+      row('Raccolte scaricate insieme', 'Le altre aspettano in coda.', step('parallel', 1, 6)),
+      row('Tieni le raccolte scaricate per', 'Poi spariscono dalla scheda Raccolte scaricate; i file restano.', ...range('keep', 1, 30, v => v + (v === 1 ? ' giorno' : ' giorni'))),
+      row('Proponi l\'indirizzo copiato', 'Quando torni su Haul con un indirizzo negli appunti.', tog('clip'))),
+    ...group('Avvisi',
+      row('Avvisami quando una raccolta finisce', 'Solo se Haul non è in primo piano.', tog('notify')),
+      row('Suono a fine coda', null, tog('sound'))),
+  ] },
+  { id: 'download', name: 'Download', ic: '⬇️', build: () => [
+    ...group('Dove',
+      row('Cartella principale', null, h('span', { class: 'mono' }, S.root), h('button', { class: 'btn', on: { click: () => { S.root = S.root.startsWith('~') ? '/Volumes/Archivio/Haul' : '~/Downloads/Haul'; rerender(); } } }, 'Cambia...')),
+      row('Sottocartelle e nomi dei file', 'Li decide Haul: Sito, Proprietario, Raccolta, e nomi puliti.', h('button', { class: 'btn' }, 'Come funziona'))),
+    ...group('Che cosa scaricare',
+      row('Video', 'Anche i video, dove il sito li ha.', tog('video')),
+      row('Dati dei post accanto ai file', 'Un file .json per ogni post, con titolo, autore e testo.', tog('meta')),
+      row('Data dei file come sul sito', 'La data di modifica è quella della pubblicazione.', tog('mtime'))),
+  ] },
+  { id: 'account', name: 'Account', ic: '\u{1F511}', build: () => [
+    h('p', { class: 'example' }, 'Esempio: tre siti, con accessi inventati.'),
+    ...group('Accessi',
+      row('Pixiv', 'Con il permesso dato su Pixiv.', h('span', { class: 'pill ok' }, 'Attivo'), h('button', { class: 'btn' }, 'Esci')),
+      row('X', 'Con i cookie di Safari.', h('span', { class: 'pill ok' }, 'Attivo'), h('button', { class: 'btn' }, 'Esci')),
+      row('ExHentai', 'Accesso scaduto il 28 novembre.', h('span', { class: 'pill warn' }, 'Scaduto'), h('button', { class: 'btn primary' }, 'Accedi di nuovo'))),
+    h('p', { class: 'small' }, 'Gli altri siti compaiono qui la prima volta che ti chiedono di entrare.'),
+  ] },
+  { id: 'gallerydl', name: 'gallery-dl', ic: '\u{1F4E6}', build: () => [
+    ...group('Versione',
+      row('gallery-dl 1.32.21', 'Ultimo controllo: oggi alle 9:12.', h('button', { class: 'btn' }, 'Controlla ora')),
+      row('Aggiorna da solo', 'Le versioni nuove arrivano senza chiedere.', tog('auto'))),
+    ...group('Garbo verso i siti',
+      row('Pausa fra una richiesta e l\'altra', 'Più lunga, meno rischi di blocchi.', ...range('sleep', 0, 10, v => v ? v + ' s' : 'nessuna')),
+      row('Tentativi se un file non arriva', null, step('retries', 0, 10)),
+      row('Attesa massima di una risposta', null, ...range('timeout', 5, 120, v => v + ' s'))),
+  ] },
+  { id: 'archivio', name: 'Archivio', ic: '\u{1F5C3}️', build: () => [
+    ...group('File già scaricati',
+      row('Haul ricorda 48.213 file', 'Così non li scarica una seconda volta.', h('span', { class: 'example' }, 'esempio')),
+      row('Esporta impostazioni e archivio', 'Un file solo, da portare su un altro Mac.', h('button', { class: 'btn' }, 'Esporta...')),
+      row('Importa', 'Unisce l\'archivio a questo, senza perdere niente.', h('button', { class: 'btn' }, 'Importa...'))),
+  ] },
+  { id: 'avanzate', name: 'Avanzate', ic: '\u{1F527}', build: () => advanced() },
+];
+
+// Advanced catalogue: a few real gallery-dl keys as examples; the real list is generated from configuration.rst.
+const ADV = [
+  { k: 'extractor.*.retries', site: 'tutti', t: 'num', d: '4', desc: 'Maximum number of times a failed HTTP request is retried before giving up, or -1 for infinite retries.' },
+  { k: 'extractor.*.timeout', site: 'tutti', t: 'num', d: '30.0', desc: 'Amount of time (in seconds) to wait for a successful connection and response from a remote server.' },
+  { k: 'extractor.pixiv.ugoira', site: 'Pixiv', t: 'bool', d: 'true', desc: 'Download Pixiv\'s Ugoira animations.' },
+  { k: 'extractor.reddit.comments', site: 'Reddit', t: 'num', d: '0', desc: 'The value of the limit parameter when loading a submission and its comments.' },
+  { k: 'extractor.twitter.retweets', site: 'X', t: 'bool', d: 'false', desc: 'Fetch media from Retweets.' },
+  { k: 'extractor.twitter.replies', site: 'X', t: 'bool', d: 'true', desc: 'Fetch media from replies to other Tweets.' },
+  { k: 'extractor.deviantart.flat', site: 'DeviantArt', t: 'bool', d: 'true', desc: 'Select the directory structure created by the Gallery- and Favorite-Extractors.' },
+  { k: 'downloader.*.rate', site: 'tutti', t: 'text', d: 'null', desc: 'Maximum download rate in bytes per second.' },
+];
+function advControl(o) {
+  const cur = S.adv[o.k] ?? o.d; const set = v => { S.adv[o.k] = v; rerender(); };
+  if (o.t === 'bool') return h('button', { class: 'toggle' + (cur === 'true' ? ' on' : ''), 'aria-label': o.k, on: { click: () => set(cur === 'true' ? 'false' : 'true') } });
+  return h('input', { type: 'text', value: cur, size: 8, 'aria-label': o.k, on: { change: e => set(e.target.value) } });
+}
+function advanced(compact) {
+  const q = S.q.toLowerCase();
+  const list = ADV.filter(o => (S.advSite === 'tutti' || o.site === S.advSite) && (!q || (o.k + ' ' + o.desc).toLowerCase().includes(q)));
+  const sites = ['tutti', ...new Set(ADV.map(o => o.site).filter(s => s !== 'tutti'))];
+  return [
+    compact ? null : h('p', { class: 'muted' }, 'Tutte le opzioni di gallery-dl, lette dalla sua documentazione. Le descrizioni restano in inglese, come nell\'originale.'),
+    h('div', { class: 'stack', style: 'flex-direction:row;gap:8px;align-items:center' },
+      compact ? null : h('input', { type: 'search', placeholder: 'Cerca fra 654 opzioni', value: S.q, 'aria-label': 'Cerca', on: { input: e => { S.q = e.target.value; rerender(); focusSearch(); } } }),
+      h('select', { 'aria-label': 'Sito', on: { change: e => { S.advSite = e.target.value; rerender(); } } }, sites.map(s => h('option', { value: s, selected: s === S.advSite }, s === 'tutti' ? 'Tutti i siti' : s)))),
+    h('p', { class: 'example' }, 'Esempio con otto opzioni vere; nell\'app sono 654.'),
+    h('div', { class: 'group adv' }, list.length ? list.map(o => h('div', { class: 'rowi' },
+      h('div', { class: 'lbl' }, h('span', { class: 'key' }, o.k), ' ', o.k in S.adv ? h('span', { class: 'pill' }, 'Modificata') : null,
+        h('span', { class: 'desc', style: 'display:block' }, o.desc), h('span', { class: 'small' }, 'Di serie: ' + o.d)),
+      h('div', { class: 'ctl' }, advControl(o)))) : h('div', { class: 'rowi muted' }, 'Nessuna opzione trovata.')),
+  ];
+}
+let wantFocus = false; function focusSearch() { wantFocus = true; }
+const titlebar = t => h('div', { class: 'titlebar' }, h('div', { class: 'lights' }, h('i'), h('i'), h('i')), h('div', { class: 't' }, t));
+const pane = id => PANES.find(p => p.id === id);
+
+// ── Variant A ──
+function VariantA() {
+  const p = pane(S.pane);
+  return h('div', { class: 'win va' }, titlebar(p.name),
+    h('div', { class: 'tb' }, PANES.map(x => h('button', { class: x.id === S.pane ? 'on' : '', on: { click: () => { S.pane = x.id; rerender(); } } }, h('span', { class: 'ic' }, x.ic), x.name))),
+    h('div', { class: 'pane stack' }, p.build()));
+}
+
+// ── Variant B ──
+function VariantB() {
+  const q = S.q.toLowerCase();
+  const advHits = q ? ADV.filter(o => (o.k + ' ' + o.desc).toLowerCase().includes(q)).length : 0;
+  const p = pane(S.pane);
+  return h('div', { class: 'win vb' }, titlebar(''),
+    h('div', { class: 'body' },
+      h('nav', {},
+        h('input', { type: 'search', placeholder: 'Cerca', value: S.q, 'aria-label': 'Cerca in tutte le impostazioni', on: { input: e => { S.q = e.target.value; if (S.q) S.pane = 'avanzate'; rerender(); focusSearch(); } } }),
+        q ? h('div', { class: 'hits' }, advHits + ' opzioni trovate in Avanzate') : null,
+        PANES.map(x => h('button', { class: x.id === S.pane ? 'on' : '', on: { click: () => { S.pane = x.id; rerender(); } } }, h('span', { class: 'ic' }, x.ic), x.name))),
+      h('div', { class: 'pane stack' }, h('h2', {}, p.name), p.id === 'avanzate' ? advanced(true) : p.build())));
+}
+
+// ── Variant C ──
+function VariantC() {
+  const curated = PANES.filter(p => p.id !== 'avanzate');
+  return h('div', { class: 'win vc' }, titlebar('Impostazioni'),
+    h('div', { class: 'head' },
+      h('input', { type: 'search', placeholder: 'Cerca nelle impostazioni e fra le 654 opzioni di gallery-dl', value: S.q, 'aria-label': 'Cerca', on: { input: e => { S.q = e.target.value; rerender(); focusSearch(); } } }),
+      h('div', { class: 'chips' }, PANES.map(x => h('button', { on: { click: () => document.getElementById('sec-' + x.id).scrollIntoView({ behavior: 'smooth' }) } }, x.name)))),
+    h('div', { class: 'scroll' },
+      curated.map(p => h('section', { id: 'sec-' + p.id }, h('h2', {}, p.ic + ' ' + p.name), p.build())),
+      h('section', { id: 'sec-avanzate' }, h('h2', {}, '\u{1F527} Tutte le opzioni di gallery-dl'), advanced(true))));
+}
+
+// ── Switcher ──
+const VARIANTS = [
+  { key: 'a', name: 'Schede in alto, come le Impostazioni classiche' },
+  { key: 'b', name: 'Barra laterale con ricerca, come Impostazioni di Sistema' },
+  { key: 'c', name: 'Pagina unica con indice e ricerca' },
+];
+function currentKey() { const m = /^#variante-([a-c])$/.exec(location.hash); return m ? m[1] : 'a'; }
+function cycle(d) { const i = VARIANTS.findIndex(v => v.key === currentKey()); location.hash = 'variante-' + VARIANTS[(i + d + 3) % 3].key; }
+document.getElementById('prev').addEventListener('click', () => cycle(-1));
+document.getElementById('next').addEventListener('click', () => cycle(1));
+document.addEventListener('keydown', e => {
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  if (e.key === 'ArrowLeft') cycle(-1); if (e.key === 'ArrowRight') cycle(1);
+});
+window.addEventListener('hashchange', () => { S.q = ''; render(); });
+function render() {
+  const k = currentKey(); const v = VARIANTS.find(x => x.key === k);
+  document.getElementById('vlabel').textContent = k.toUpperCase() + ' (' + v.name + ')';
+  document.getElementById('stage').replaceChildren(k === 'a' ? VariantA() : k === 'b' ? VariantB() : VariantC());
+  if (wantFocus) { wantFocus = false; const s = document.querySelector('#stage input[type=search]'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }
+}
+render();
+</script>

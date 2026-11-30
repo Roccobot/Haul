@@ -1,7 +1,7 @@
 # Le prove e il collaudo
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by:
 
 ## Question

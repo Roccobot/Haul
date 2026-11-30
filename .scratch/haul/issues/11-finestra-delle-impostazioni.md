@@ -1,7 +1,7 @@
 # La finestra delle impostazioni
 
 Type: prototype
-Status: open
+Status: claimed
 Blocked by: 03, 06, 07, 08
 
 ## Question

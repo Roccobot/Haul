@@ -1,7 +1,7 @@
 # I confini fra nucleo e interfaccia
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by: 01, 02, 03
 
 ## Question

@@ -5,7 +5,8 @@
 > al ticket che ne tiene il dettaglio e le scelte di Rocco; una sigla come `Coda-01` è la risposta
 > di Rocco in quel ticket (le sigle si leggono insieme al ticket, perché alcune si ripetono fra
 > ticket diversi). Le decisioni difficili da rovesciare sono in `docs/adr/`, il vocabolario in
-> `GLOSSARY.md`. Scritta il 2026-11-30, da approvare da Rocco prima di cominciare.
+> `GLOSSARY.md`. Scritta e approvata da Rocco il 2026-11-30: la costruzione parte dalla prova
+> tecnica (§ 17).
 
 ## 1. 🎯 Che cos'è
 

@@ -127,8 +127,8 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
 ## Not yet specified
 
 - Nessun tema aperto e nessun ticket aperto. La specifica è scritta in [spec.md](spec.md) (2026-11-30),
-  con gli ADR 0002-0004 in `docs/adr/`, e aspetta l'approvazione di Rocco; approvata, la
-  costruzione parte dalla prova tecnica.
+  con gli ADR 0002-0004 in `docs/adr/`, approvata da Rocco lo stesso giorno: la destinazione è
+  raggiunta, e la costruzione parte dalla prova tecnica.
 
 ## Out of scope
 

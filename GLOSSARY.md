@@ -34,6 +34,11 @@ Il permesso che Haul ha di entrare in un sito come l'utente, uno per sito, comun
 ottenuto.
 _Avoid_: login, autenticazione, credenziali (come termine generale), sessione
 
+**File mancante**:
+Un file di una raccolta finita che non si è potuto scaricare; la raccolta resta finita, e i
+mancanti si possono riprovare.
+_Avoid_: file fallito, errore parziale, file perso
+
 **Impostazioni avanzate**:
 La parte della finestra delle impostazioni generata dalle opzioni di gallery-dl, accanto alle voci
 curate a mano.

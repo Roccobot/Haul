@@ -109,11 +109,14 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
   in corso e in coda sull'icona; niente icona nella barra dei menu; chiudere la finestra non ferma,
   uscire chiede conferma e le raccolte riprendono al prossimo avvio; mai avvio all'accesso; un
   errore a finestra chiusa dà una notifica e un rimbalzo nel Dock.
+- [Gli errori e il registro](issues/15-errori-e-registro.md): tipo d'errore dal codice d'uscita di
+  gallery-dl; file mancanti come raccolta finita con `Riprova i mancanti`; tre tentativi (1, 5, 15
+  minuti) dopo un limite di richieste; aggiornamento di gallery-dl e nuovo tentativo per un sito
+  cambiato; disco pieno ferma la coda; indirizzo non supportato rifiutato nel campo; registro per
+  raccolta.
 
 ## Not yet specified
 
-- **Video e formati speciali**: `yt-dlp` arriva da PyPI con gallery-dl, mentre `ffmpeg` non ha una
-  fonte ufficiale per macOS; resta da decidere come Haul guida l'utente a procurarlo.
 - **I permessi delle cartelle**: a chi chiede macOS il consenso quando a scrivere è gallery-dl, e
   come lo spiega Haul; da osservare nel primo prototipo.
 - **Prove automatiche e collaudo**: quali prove per nucleo e interfaccia, dove girano (il repo è

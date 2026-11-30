@@ -117,13 +117,15 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
 - [I video e ffmpeg](issues/16-video-e-ffmpeg.md): `yt-dlp` di serie con gallery-dl; `ffmpeg` con
   la guida a Homebrew quando serve; senza, i file che lo chiedono sono file mancanti; animazioni di
   Pixiv in MP4 se c'è `ffmpeg`, altrimenti lo zip; nessuna voce curata per i video.
+- [Le prove e il collaudo](issues/17-prove-e-collaudo.md): prove automatiche dei percorsi chiave
+  dell'interfaccia; nucleo provato nella sessione (compila anche su Linux), tutto su Actions con un
+  Mac a ogni push di codice; nessuna prova sui siti veri; documento di feedback dalla 0.1.0.
 
 ## Not yet specified
 
-- **I permessi delle cartelle**: a chi chiede macOS il consenso quando a scrivere è gallery-dl, e
-  come lo spiega Haul; da osservare nel primo prototipo.
-- **Accessibilità**: VoiceOver, tastiera, contrasto, testo più grande.
-- **Il `README.md` bilingue** e la pagina da cui si scarica l'app.
+- Nessun tema aperto: gli ultimi sono nel ticket
+  [Le ultime decisioni: permessi, accessibilità, README](issues/18-ultime-decisioni.md); dopo resta
+  da scrivere `spec.md`.
 
 ## Out of scope
 

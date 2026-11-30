@@ -93,6 +93,9 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
   preparato in sottofondo; notifiche saltabili; nessun passo per gli accessi; si rifà dal menu.
 - [I bozzetti dell'icona in Liquid Glass](issues/10-icona.md): un gancio da carico che solleva
   un'immagine, infilato in un buco della foto, su piastrella indaco; il disegno finale è di Rocco.
+- [La finestra delle impostazioni](issues/11-finestra-delle-impostazioni.md): barra laterale con
+  ricerca, come Impostazioni di Sistema; sei sezioni (Generali, Download, Account, gallery-dl,
+  Archivio, Avanzate), nessuna per la rinomina; descrizioni delle Avanzate in inglese.
 
 ## Not yet specified
 

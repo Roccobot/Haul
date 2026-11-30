@@ -1,0 +1,294 @@
+<title>Haul, finestra principale</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  PROTOTIPO USA E GETTA del ticket 'La finestra principale' della mappa di Haul.
+  Tre forme della stessa finestra, scelte con la barra in basso o con le frecce, e ricordate
+  nell'indirizzo (#variante-a, #variante-b, #variante-c). Raccolte, siti e miniature sono esempi.
+-->
+<style>
+/* Layout: una scrivania di macOS con la finestra principale di Haul; la struttura cambia per variante. */
+:root {
+  --desk-a: #c9d6e8; --desk-b: #e9dcc9;
+  --win: rgba(250, 250, 252, 0.92); --side: rgba(236, 238, 243, 0.78); --glass: rgba(255, 255, 255, 0.62);
+  --fg: #1d1d1f; --fg-2: #5f6168; --fg-3: #8e9097;
+  --line: rgba(60, 60, 67, 0.15); --card: rgba(255, 255, 255, 0.9);
+  --accent: #0a74ff; --accent-fg: #ffffff; --accent-soft: rgba(10, 116, 255, 0.12);
+  --ok: #24a148; --warn: #c27c0e; --bad: #d1372e; --field: rgba(255, 255, 255, 0.95);
+  --bar: #1d1d1f; --bar-fg: #f5f5f7;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --desk-a: #1c2433; --desk-b: #2b2320;
+  --win: rgba(36, 36, 40, 0.92); --side: rgba(52, 52, 58, 0.78); --glass: rgba(60, 60, 66, 0.62);
+  --fg: #f5f5f7; --fg-2: #b4b5bb; --fg-3: #85878e;
+  --line: rgba(235, 235, 245, 0.13); --card: rgba(54, 54, 60, 0.85);
+  --accent: #3a8dff; --accent-fg: #ffffff; --accent-soft: rgba(58, 141, 255, 0.2);
+  --ok: #3ccf6a; --warn: #f0a93b; --bad: #ff6a5f; --field: rgba(30, 30, 34, 0.95);
+  --bar: #f5f5f7; --bar-fg: #1d1d1f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --desk-a: #1c2433; --desk-b: #2b2320;
+  --win: rgba(36, 36, 40, 0.92); --side: rgba(52, 52, 58, 0.78); --glass: rgba(60, 60, 66, 0.62);
+  --fg: #f5f5f7; --fg-2: #b4b5bb; --fg-3: #85878e;
+  --line: rgba(235, 235, 245, 0.13); --card: rgba(54, 54, 60, 0.85);
+  --accent: #3a8dff; --accent-fg: #ffffff; --accent-soft: rgba(58, 141, 255, 0.2);
+  --ok: #3ccf6a; --warn: #f0a93b; --bad: #ff6a5f; --field: rgba(30, 30, 34, 0.95);
+  --bar: #f5f5f7; --bar-fg: #1d1d1f; color-scheme: dark }
+
+html, body { min-height: 100%; }
+body { background: radial-gradient(120% 90% at 20% 10%, var(--desk-a), var(--desk-b)); color: var(--fg);
+  font-family: var(--font); font-size: 13px; line-height: 1.4;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 22px 110px; }
+.note { max-width: 860px; margin: 0 auto 10px; color: var(--fg-2); font-size: 12.5px; text-wrap: balance; }
+.note b { color: var(--fg); }
+.opts { max-width: 860px; margin: 0 auto 16px; display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--fg-2); align-items: center; }
+.opts button { border: 1px solid var(--line); background: var(--field); border-radius: 999px; padding: 2px 11px; font: inherit; color: var(--fg); cursor: pointer; }
+.opts button.on { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.win { margin: 0 auto; background: var(--win); border-radius: 18px; border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.08);
+  backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  overflow: hidden; max-width: 100%; position: relative; }
+.lights { display: flex; gap: 8px; flex: none; } .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn { border: 1px solid var(--line); background: var(--field); border-radius: 999px; padding: 3px 11px; font-size: 12px; white-space: nowrap; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.btn.link { border: 0; background: none; color: var(--accent); padding: 3px 4px; }
+.btn:hover, .btn:focus-visible { filter: brightness(1.06); outline: none; }
+.seg { display: inline-flex; padding: 2px; background: var(--line); border-radius: 999px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 4px 13px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; }
+.seg button.on { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.15); font-weight: 600; }
+.addr { display: flex; align-items: center; gap: 8px; background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; min-width: 0; }
+.addr input { border: 0; background: none; font: inherit; color: var(--fg); flex: 1; min-width: 0; outline: none; }
+.muted { color: var(--fg-2); } .small { font-size: 11.5px; color: var(--fg-3); } .mono { font-family: var(--mono); font-size: 11.5px; }
+.bar { height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bar.indet > i { width: 30%; animation: slide 1.6s ease-in-out infinite; }
+@keyframes slide { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+.st { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.st.run { background: var(--accent-soft); color: var(--accent); } .st.wait { background: var(--line); color: var(--fg-2); }
+.st.stop { background: rgba(194,124,14,.14); color: var(--warn); } .st.err { background: rgba(209,55,46,.13); color: var(--bad); }
+.st.ok { background: rgba(36,161,72,.14); color: var(--ok); }
+.thumb { border-radius: 6px; flex: none; }
+.empty { text-align: center; padding: 60px 20px; display: flex; flex-direction: column; gap: 8px; align-items: center; color: var(--fg-2); }
+.empty .big { font-size: 40px; }
+.example { font-size: 11px; color: var(--fg-3); font-style: italic; }
+
+/* ── Variant A: one compact list, tabs in the toolbar ── */
+.va { width: 860px; }
+.va .tb { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--glass); border-bottom: 1px solid var(--line); }
+.va .tb .addr { flex: 1; }
+.va .list { min-height: 420px; }
+.va .item { padding: 10px 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 12px; align-items: center; }
+.va .item .ic { font-size: 16px; }
+.va .item .name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.va .item .meta { grid-column: 2; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.va .item .meta .bar { flex: 1; min-width: 120px; max-width: 340px; }
+.va .item .acts { grid-row: 1 / span 3; grid-column: 3; display: flex; gap: 6px; }
+.va .item .file { grid-column: 2; font-size: 11.5px; color: var(--fg-2); display: flex; gap: 8px; align-items: center; padding-left: 14px; border-left: 2px solid var(--line); }
+.va .foot { padding: 8px 16px; font-size: 11.5px; color: var(--fg-3); display: flex; gap: 14px; }
+
+/* ── Variant B: sidebar, rows with the latest thumbnails ── */
+.vb { width: 900px; }
+.vb .body { display: grid; grid-template-columns: 200px 1fr; min-height: 520px; }
+.vb nav { background: var(--side); border-right: 1px solid var(--line); padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.vb nav .top { display: flex; padding: 2px 4px 12px; }
+.vb nav button { border: 0; background: none; text-align: left; padding: 6px 8px; border-radius: 7px; display: flex; justify-content: space-between; gap: 8px; }
+.vb nav button.on { background: var(--accent); color: var(--accent-fg); }
+.vb nav h4 { margin: 12px 8px 4px; font-size: 11px; color: var(--fg-3); text-transform: uppercase; letter-spacing: .04em; }
+.vb main { display: flex; flex-direction: column; min-width: 0; }
+.vb .hero { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+.vb .hero .addr { flex: 1; padding: 8px 14px; }
+.vb .rows { padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+.vb .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.vb .row .head { display: flex; gap: 10px; align-items: center; }
+.vb .row .head .name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vb .strip { display: flex; gap: 5px; overflow: hidden; }
+.vb .meta { display: flex; gap: 10px; align-items: center; font-size: 11.5px; color: var(--fg-2); }
+.vb .meta .bar { flex: 1; }
+
+/* ── Variant C: cards with a large preview, floating address bar ── */
+.vc { width: 860px; }
+.vc .tb { display: flex; align-items: center; gap: 12px; padding: 10px 14px; justify-content: space-between; }
+.vc .grid { padding: 8px 18px 90px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; min-height: 420px; align-content: start; }
+.vc .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.vc .card .pic { height: 120px; position: relative; display: grid; place-items: center; }
+.vc .card .pic .ring { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; color: #fff; background: rgba(0,0,0,.35); backdrop-filter: blur(6px); }
+.vc .card .pic .st { position: absolute; top: 8px; left: 8px; background: rgba(255,255,255,.9); }
+.vc .card .txt { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 4px; }
+.vc .card .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vc .card .acts { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.vc .float { position: absolute; left: 50%; transform: translateX(-50%); bottom: 16px; width: min(560px, calc(100% - 32px));
+  background: var(--glass); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid var(--line); border-radius: 999px; padding: 7px 8px 7px 16px; display: flex; gap: 8px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.vc .float input { flex: 1; border: 0; background: none; font: inherit; color: var(--fg); outline: none; min-width: 0; }
+
+@media (max-width: 760px) {
+  .vb .body { grid-template-columns: 1fr; } .vb nav { border-right: 0; border-bottom: 1px solid var(--line); }
+  .va .item { grid-template-columns: 22px 1fr; } .va .item .acts { grid-row: auto; grid-column: 2; }
+  .va .tb { flex-wrap: wrap; }
+}
+
+.switcher { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: var(--bar); color: var(--bar-fg);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 13px; max-width: calc(100% - 32px); }
+.switcher button { border: 0; background: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; }
+.switcher button:hover, .switcher button:focus-visible { background: rgba(127,127,127,.25); outline: none; }
+.switcher .lbl { padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<p class="note"><b>Prototipo usa e getta.</b> Tre forme della finestra principale di Haul, con il comportamento già deciso: campo per gli indirizzi, due schede, la riga della raccolta col file in corso, il totale solo quando il sito lo dà. Cambia variante con la barra in basso o con le frecce. Raccolte, siti e miniature sono esempi.</p>
+<div class="opts" id="opts"></div>
+<div id="stage"></div>
+<div class="switcher" role="group" aria-label="Variante del prototipo">
+  <button id="prev" aria-label="Variante precedente" title="Variante precedente">&#8592;</button>
+  <span class="lbl" id="vlabel"></span>
+  <button id="next" aria-label="Variante successiva" title="Variante successiva">&#8594;</button>
+</div>
+
+<script>
+// Throwaway prototype, Rocco Casadei, a.k.a. Roccobot. DOM built with nodes only, never innerHTML.
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'on') for (const [ev, fn] of Object.entries(v)) el.addEventListener(ev, fn);
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+
+const S = { tab: 'corso', empty: false };
+// Example collections, one per state. 'total' is null when the site does not say how many files there are.
+const RUNNING = [
+  { id: 1, site: 'Pixiv', owner: 'Nome autore', name: 'Artworks', state: 'run', done: 37, total: null, file: 'Titolo opera 38.jpg', pct: 62, hue: 210 },
+  { id: 2, site: 'Bunkr', owner: '', name: 'Spring set', state: 'run', done: 12, total: 48, file: 'Spring set 013.mp4', pct: 18, hue: 20 },
+  { id: 3, site: 'Reddit', owner: 'r-EarthPorn', name: 'Posts', state: 'wait', done: 0, total: null, hue: 150 },
+  { id: 4, site: 'DeviantArt', owner: 'Nome artista', name: 'Gallery', state: 'stop', done: 120, total: 310, hue: 280 },
+  { id: 5, site: 'ExHentai', owner: '', name: 'Titolo della galleria', state: 'err', done: 4, total: 26, err: 'Accesso scaduto', fix: 'Accedi di nuovo', hue: 340 },
+];
+const DONE = [
+  { site: 'Tumblr', owner: 'nome-blog', name: 'Posts', when: 'oggi, 10:42', files: 214, skipped: 12, ok: true, hue: 190 },
+  { site: 'X', owner: 'nomeutente', name: 'Media', when: 'ieri, 22:08', files: 58, skipped: 0, ok: true, hue: 40 },
+  { site: 'Kemono', owner: 'Nome creatore', name: 'Posts', when: '27 nov, 18:30', files: 96, skipped: 3, ok: false, hue: 300 },
+];
+const STATE = { run: ['run', 'In corso'], wait: ['wait', 'In coda'], stop: ['stop', 'Ferma'], err: ['err', 'Errore'] };
+
+const path = c => [c.site, c.owner, c.name].filter(Boolean).join(' / ');
+const count = c => c.total ? c.done + ' di ' + c.total + ' file' : c.done + ' file';
+const pct = c => c.total ? Math.round(c.done / c.total * 100) : null;
+const bar = c => {
+  if (c.state === 'wait') return h('div', { class: 'bar' }, h('i', { style: 'width:0' }));
+  if (!c.total) return h('div', { class: 'bar' + (c.state === 'run' ? ' indet' : '') }, h('i', { style: c.state === 'run' ? '' : 'width:0' }));
+  return h('div', { class: 'bar' }, h('i', { style: 'width:' + pct(c) + '%' + (c.state === 'err' ? ';background:var(--bad)' : c.state === 'stop' ? ';background:var(--warn)' : '') }));
+};
+const badge = c => h('span', { class: 'st ' + STATE[c.state][0] }, STATE[c.state][1]);
+const acts = c => c.state === 'run' ? [h('button', { class: 'btn' }, 'Ferma'), h('button', { class: 'btn link' }, 'Annulla')]
+  : c.state === 'stop' ? [h('button', { class: 'btn primary' }, 'Riprendi'), h('button', { class: 'btn link' }, 'Annulla')]
+  : c.state === 'err' ? [h('button', { class: 'btn primary' }, c.fix), h('button', { class: 'btn link' }, 'Annulla')]
+  : [h('button', { class: 'btn link' }, 'Annulla')];
+// Placeholder thumbnails: coloured blocks standing for the latest files that arrived.
+const thumb = (hue, i, size) => h('div', { class: 'thumb', style: `width:${size}px;height:${size}px;background:linear-gradient(${135 + i * 40}deg,hsl(${hue + i * 18} 55% 62%),hsl(${hue + i * 18 + 40} 50% 42%))` });
+const doneActs = () => [h('button', { class: 'btn' }, 'Mostra nel Finder'), h('button', { class: 'btn link' }, 'Scarica di nuovo')];
+const doneMeta = d => d.files + ' file' + (d.skipped ? ', ' + d.skipped + ' c\'erano già' : '') + ' · ' + d.when;
+const doneBadge = d => d.ok ? h('span', { class: 'st ok' }, 'Completata') : h('span', { class: 'st err' }, '5 file non scaricati');
+const tabs = () => h('div', { class: 'seg', role: 'tablist' },
+  h('button', { class: S.tab === 'corso' ? 'on' : '', on: { click: () => { S.tab = 'corso'; render(); } } }, 'Download in corso'),
+  h('button', { class: S.tab === 'fatte' ? 'on' : '', on: { click: () => { S.tab = 'fatte'; render(); } } }, 'Raccolte scaricate'));
+const addr = big => h('label', { class: 'addr' }, h('span', { 'aria-hidden': 'true' }, '\u{1F517}'),
+  h('input', { placeholder: big ? 'Incolla o trascina qui un indirizzo, anche più di uno' : 'Incolla un indirizzo (⌘V) o trascinalo qui', 'aria-label': 'Indirizzo' }));
+const emptyState = () => h('div', { class: 'empty' }, h('span', { class: 'big' }, '\u{1FA9D}'),
+  h('b', {}, 'Nessun download in corso'),
+  h('span', {}, 'Incolla un indirizzo con ⌘V o trascina un link sulla finestra.'));
+const list = () => S.tab === 'corso' ? (S.empty ? [] : RUNNING) : DONE;
+
+// ── Variant A ──
+function VariantA() {
+  const L = list();
+  const body = S.tab === 'corso'
+    ? (L.length ? L.map(c => h('div', { class: 'item' },
+        h('span', { class: 'ic' }, c.state === 'err' ? '⚠️' : c.state === 'stop' ? '⏸️' : c.state === 'wait' ? '⏳' : '⬇️'),
+        h('span', { class: 'name' }, path(c)),
+        h('div', { class: 'acts' }, acts(c)),
+        h('div', { class: 'meta' }, badge(c), bar(c), h('span', { class: 'muted' }, count(c)), pct(c) != null ? h('span', { class: 'small' }, pct(c) + '%') : null,
+          c.err ? h('span', { style: 'color:var(--bad)' }, c.err) : null),
+        c.state === 'run' ? h('div', { class: 'file' }, h('span', {}, c.file), h('div', { class: 'bar', style: 'width:90px' }, h('i', { style: 'width:' + c.pct + '%' })), h('span', {}, c.pct + '%')) : null)) : [emptyState()])
+    : L.map(d => h('div', { class: 'item' }, h('span', { class: 'ic' }, '\u{1F4C1}'), h('span', { class: 'name' }, path(d)),
+        h('div', { class: 'acts' }, doneActs()), h('div', { class: 'meta' }, doneBadge(d), h('span', { class: 'muted' }, doneMeta(d)))));
+  return h('div', { class: 'win va' },
+    h('div', { class: 'tb' }, h('div', { class: 'lights' }, h('i'), h('i'), h('i')), addr(false), tabs()),
+    h('div', { class: 'list' }, body),
+    h('div', { class: 'foot' }, h('span', {}, '2 in corso, 1 in coda'), h('span', {}, '173 file oggi')));
+}
+
+// ── Variant B ──
+function VariantB() {
+  const L = list();
+  const navBtn = (id, label, n) => h('button', { class: S.tab === id ? 'on' : '', on: { click: () => { S.tab = id; render(); } } }, h('span', {}, label), h('span', {}, n));
+  const sites = [...new Set(RUNNING.map(c => c.site))];
+  const rows = S.tab === 'corso'
+    ? (L.length ? L.map(c => h('div', { class: 'row' },
+        h('div', { class: 'head' }, badge(c), h('span', { class: 'name' }, path(c)), acts(c)),
+        c.state !== 'wait' ? h('div', { class: 'strip' }, [0, 1, 2, 3, 4, 5, 6, 7].map(i => thumb(c.hue, i, 46))) : null,
+        h('div', { class: 'meta' }, bar(c), h('span', {}, count(c)), c.state === 'run' ? h('span', {}, c.file + ' ' + c.pct + '%') : null,
+          c.err ? h('span', { style: 'color:var(--bad)' }, c.err) : null))) : [emptyState()])
+    : L.map(d => h('div', { class: 'row' }, h('div', { class: 'head' }, doneBadge(d), h('span', { class: 'name' }, path(d)), doneActs()),
+        h('div', { class: 'strip' }, [0, 1, 2, 3, 4, 5, 6, 7].map(i => thumb(d.hue, i, 46))), h('div', { class: 'meta' }, doneMeta(d))));
+  return h('div', { class: 'win vb' },
+    h('div', { class: 'body' },
+      h('nav', {}, h('div', { class: 'top' }, h('div', { class: 'lights' }, h('i'), h('i'), h('i'))),
+        navBtn('corso', 'Download in corso', S.empty ? 0 : RUNNING.length), navBtn('fatte', 'Raccolte scaricate', DONE.length),
+        h('h4', {}, 'Siti'), sites.map(s => h('button', {}, h('span', {}, s), h('span', {}, '')))),
+      h('main', {}, h('div', { class: 'hero' }, addr(true), h('button', { class: 'btn primary' }, 'Scarica')),
+        h('p', { class: 'example', style: 'padding:6px 20px 0' }, 'Miniature finte: nell\'app sono gli ultimi file arrivati.'),
+        h('div', { class: 'rows' }, rows))));
+}
+
+// ── Variant C ──
+function VariantC() {
+  const L = list();
+  const cards = S.tab === 'corso'
+    ? (L.length ? L.map(c => h('div', { class: 'card' },
+        h('div', { class: 'pic', style: `background:linear-gradient(135deg,hsl(${c.hue} 55% 62%),hsl(${c.hue + 40} 50% 40%))${c.state === 'wait' ? ';filter:grayscale(1) opacity(.5)' : ''}` },
+          badge(c), h('div', { class: 'ring' }, pct(c) != null ? pct(c) + '%' : c.done)),
+        h('div', { class: 'txt' }, h('span', { class: 'name' }, c.name), h('span', { class: 'small' }, [c.site, c.owner].filter(Boolean).join(' / ')),
+          bar(c), h('span', { class: 'small' }, c.err ? c.err : count(c)), h('div', { class: 'acts' }, acts(c))))) : [h('div', { style: 'grid-column:1/-1' }, emptyState())])
+    : L.map(d => h('div', { class: 'card' },
+        h('div', { class: 'pic', style: `background:linear-gradient(135deg,hsl(${d.hue} 55% 62%),hsl(${d.hue + 40} 50% 40%))` }, doneBadge(d)),
+        h('div', { class: 'txt' }, h('span', { class: 'name' }, d.name), h('span', { class: 'small' }, [d.site, d.owner].filter(Boolean).join(' / ')),
+          h('span', { class: 'small' }, doneMeta(d)), h('div', { class: 'acts' }, doneActs()))));
+  return h('div', { class: 'win vc' },
+    h('div', { class: 'tb' }, h('div', { class: 'lights' }, h('i'), h('i'), h('i')), tabs(), h('span', { style: 'width:52px' })),
+    h('div', { class: 'grid' }, cards),
+    h('div', { class: 'float' }, h('span', { 'aria-hidden': 'true' }, '\u{1F517}'), h('input', { placeholder: 'Incolla un indirizzo (⌘V) o trascinalo qui', 'aria-label': 'Indirizzo' }), h('button', { class: 'btn primary' }, 'Scarica')));
+}
+
+// ── Options and switcher ──
+const VARIANTS = [
+  { key: 'a', name: 'Lista compatta, schede nella barra' },
+  { key: 'b', name: 'Barra laterale e miniature' },
+  { key: 'c', name: 'Schede con anteprima, campo in basso' },
+];
+function currentKey() { const m = /^#variante-([a-c])$/.exec(location.hash); return m ? m[1] : 'a'; }
+function cycle(d) { const i = VARIANTS.findIndex(v => v.key === currentKey()); location.hash = 'variante-' + VARIANTS[(i + d + 3) % 3].key; }
+document.getElementById('prev').addEventListener('click', () => cycle(-1));
+document.getElementById('next').addEventListener('click', () => cycle(1));
+document.addEventListener('keydown', e => {
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.isContentEditable)) return;
+  if (e.key === 'ArrowLeft') cycle(-1); if (e.key === 'ArrowRight') cycle(1);
+});
+window.addEventListener('hashchange', render);
+function render() {
+  const k = currentKey(); const v = VARIANTS.find(x => x.key === k);
+  document.getElementById('vlabel').textContent = k.toUpperCase() + ' (' + v.name + ')';
+  document.getElementById('opts').replaceChildren('Mostra: ',
+    h('button', { class: !S.empty ? 'on' : '', on: { click: () => { S.empty = false; S.tab = 'corso'; render(); } } }, 'Coda con raccolte'),
+    h('button', { class: S.empty ? 'on' : '', on: { click: () => { S.empty = true; S.tab = 'corso'; render(); } } }, 'Coda vuota'));
+  document.getElementById('stage').replaceChildren(k === 'a' ? VariantA() : k === 'b' ? VariantB() : VariantC());
+}
+render();
+</script>

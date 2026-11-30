@@ -1,7 +1,7 @@
 # I video e ffmpeg
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by:
 
 ## Question

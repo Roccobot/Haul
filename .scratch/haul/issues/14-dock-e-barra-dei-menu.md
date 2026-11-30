@@ -1,7 +1,7 @@
 # Haul nel Dock e nella barra dei menu
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by:
 
 ## Question

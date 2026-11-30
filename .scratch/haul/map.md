@@ -114,13 +114,14 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
   minuti) dopo un limite di richieste; aggiornamento di gallery-dl e nuovo tentativo per un sito
   cambiato; disco pieno ferma la coda; indirizzo non supportato rifiutato nel campo; registro per
   raccolta.
+- [I video e ffmpeg](issues/16-video-e-ffmpeg.md): `yt-dlp` di serie con gallery-dl; `ffmpeg` con
+  la guida a Homebrew quando serve; senza, i file che lo chiedono sono file mancanti; animazioni di
+  Pixiv in MP4 se c'è `ffmpeg`, altrimenti lo zip; nessuna voce curata per i video.
 
 ## Not yet specified
 
 - **I permessi delle cartelle**: a chi chiede macOS il consenso quando a scrivere è gallery-dl, e
   come lo spiega Haul; da osservare nel primo prototipo.
-- **Prove automatiche e collaudo**: quali prove per nucleo e interfaccia, dove girano (il repo è
-  pubblico, quindi Actions su macOS non si paga), e il documento di feedback del collaudo.
 - **Accessibilità**: VoiceOver, tastiera, contrasto, testo più grande.
 - **Il `README.md` bilingue** e la pagina da cui si scarica l'app.
 

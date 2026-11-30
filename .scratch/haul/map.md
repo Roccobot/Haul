@@ -120,12 +120,14 @@ sette le richieste di Rocco decise fino al punto in cui la costruzione parte sen
 - [Le prove e il collaudo](issues/17-prove-e-collaudo.md): prove automatiche dei percorsi chiave
   dell'interfaccia; nucleo provato nella sessione (compila anche su Linux), tutto su Actions con un
   Mac a ogni push di codice; nessuna prova sui siti veri; documento di feedback dalla 0.1.0.
+- [Le ultime decisioni: permessi, accessibilità, README](issues/18-ultime-decisioni.md): permesso
+  delle cartelle chiesto e spiegato nella configurazione guidata; accessibilità dei soli controlli
+  di sistema; pagina di download su Pages del repo di Haul dalla 1.0; `README.md` bilingue subito.
 
 ## Not yet specified
 
-- Nessun tema aperto: gli ultimi sono nel ticket
-  [Le ultime decisioni: permessi, accessibilità, README](issues/18-ultime-decisioni.md); dopo resta
-  da scrivere `spec.md`.
+- Nessun tema aperto e nessun ticket aperto: la strada è chiara, resta da scrivere `spec.md` (con
+  gli ADR in `docs/adr/` per le decisioni difficili da rovesciare).
 
 ## Out of scope
 

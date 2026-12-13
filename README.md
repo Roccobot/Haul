@@ -7,9 +7,8 @@ that downloads images and galleries from hundreds of websites.
 
 ## Status
 
-Haul is being designed: there is no app to download yet. The design decisions live in
-[`.scratch/haul/map.md`](.scratch/haul/map.md), and the build starts once the specification for
-version 1.0 is complete.
+Haul is being built: there is no app to download yet. The specification for version 1.0 lives in
+[`.scratch/haul/spec.md`](.scratch/haul/spec.md), with the decisions in [`docs/adr/`](docs/adr/).
 
 ## What Haul will do
 

@@ -1,12 +1,9 @@
 # AGENTS.md: le regole di `Roccobot/Haul`
 
 > **Cos'è questo file.** Quello che ogni agente legge all'avvio in questo repo: Codex lo legge
-> da sé, Claude Code lo importa da `CLAUDE.md`. Contiene due blocchi: il
-> **nucleo universale**, copiato da `rules/Core.md` di `Roccobot/tools` e da modificare solo là,
-> e il **nucleo del repo**, cioè le sue regole in una riga col rimando a `Rules.md`, che ne dà il
-> testo completo e il perché.
-> ⚠️ **`Rules.md` non si carica da sé, su nessuna piattaforma**: si legge per intero prima di
-> lavorare su una cosa di cui parla, e le righe qui sotto dicono in quale sezione.
+> da sé, Claude Code lo importa da `CLAUDE.md`. Il blocco fra `core:begin` e `core:end` è il
+> nucleo universale, copiato da `rules/Core.md` di `Roccobot/tools`; sotto c'è la parte di questo
+> repo.
 
 <!-- core:begin (generated from rules/Core.md: edit there, never here) -->
 
@@ -103,19 +100,13 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
 
 ## 🧭 Il nucleo di `Haul`
 
-- **Che cos'è**: Haul, l'app per macOS che dà un'interfaccia nativa a
-  [gallery-dl](https://github.com/mikf/gallery-dl): configurazione guidata al primo avvio,
-  impostazioni in una finestra invece del JSON, cartelle e rinomina dei download, aggiornamento
-  automatico dell'eseguibile. Il repo è nato il 2026-11-21 ed è ancora da costruire; le scelte si
-  prendono nella mappa di `/wayfinder` (`Rules.md` § '🧭 Che cos'è').
-- **Ramo principale `main`**; le regole trasversali vivono nell'hub `Roccobot/roccobot.github.io`.
-- **Tutto in Swift, nucleo e interfaccia separati**: nucleo in Swift, interfaccia in SwiftUI e
-  AppKit, solo macOS (scelta `Linguaggio-01` di Rocco, 2026-11-30: si prova solo sul Mac; fino ad
-  allora la proposta era il nucleo in Rust); la separazione resta inderogabile (`rules/Roccobot.md`
-  § '🏛️ Nucleo funzionale e interfaccia separati, sempre', `Rules.md` § '🗺️ Le scelte della mappa').
-- **La mappa vive in `.scratch/haul/map.md`**: la costruzione parte quando ha fissato la specifica
-  della 1.0, compresa la fonte dell'eseguibile di gallery-dl (`Rules.md` § '🗺️ Le scelte della
-  mappa').
-- **Già deciso**: SemVer da 0.1.0 con una fonte sola (`Rules.md` § '🌿 Ramo e versione');
-  interfaccia in italiano e inglese, tema e accento di sistema; distribuzione diretta fuori dal Mac
-  App Store, gratuita, GPL-3.0.
+- **Che cos'è**: l'app per macOS che dà un'interfaccia nativa a
+  [gallery-dl](https://github.com/mikf/gallery-dl); repo `Roccobot/Haul`, ramo principale `main`.
+  La specifica della 1.0 è `.scratch/haul/spec.md`, con gli ADR in `docs/adr/`.
+- **Prima di lavorare**: `memory_context` con `project` = `haul`, poi la nota
+  `regole-di-progetto/haul/rules.md` di One AI Memory; `Rules.md` di questo repo ne elenca i
+  titoli.
+- **Tutto in Swift, solo macOS, nucleo e interfaccia separati**: le regole vivono nel pacchetto
+  `HaulCore`, e l'app le mostra e raccoglie i comandi (`Rules.md` § '🗺️ Le scelte della mappa').
+- **Le scelte della specifica e degli ADR non si rovesciano senza Rocco**: se una non regge
+  durante la costruzione, si torna sulla mappa, `.scratch/haul/map.md`.
